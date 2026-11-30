@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Re:izm メンバー管理</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#141414;--mute:#7a7a7a;--hair:#e2e2e2;--hair2:#c9c9c9;--soft:#f6f6f4;--green:#0a8f45;--greenbg:#eef8f2;--gold:#9a7b2f;--goldbg:#faf6ec;--range:#e9eefc}
+@media (prefers-color-scheme:dark){:root{--bg:#101010;--ink:#ecebe7;--mute:#8f8f8a;--hair:#2a2a2a;--hair2:#3c3c3c;--soft:#181818;--green:#3fcf80;--greenbg:#11241a;--gold:#d2b467;--goldbg:#221d10;--range:#1a2238}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{max-width:1180px;margin:0 auto;padding:40px max(5vw,16px,env(safe-area-inset-right,0px)) 80px max(5vw,16px,env(safe-area-inset-left,0px))}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px;border-bottom:1px solid var(--ink);padding-bottom:18px}
+.brand{font-family:"Cormorant Garamond",serif;font-size:15px;letter-spacing:.08em;color:var(--mute)}
+h1{font-size:clamp(28px,4.4vw,40px);line-height:1.15;font-weight:500;letter-spacing:.02em;margin:2px 0 0}
+.sync{font-size:13px;color:var(--mute);white-space:nowrap}
+.sync i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:6px;vertical-align:middle}
+.sync.err i{background:#c0392b}
+.tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--hair);scrollbar-width:thin;margin-top:8px}
+.tab{flex:0 0 auto;border:0;background:none;color:var(--mute);font:inherit;cursor:pointer;text-align:left;padding:14px 22px 12px 0;margin-right:6px;border-bottom:1px solid transparent;margin-bottom:-1px}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.tab b{display:block;font-weight:600;font-size:16px;white-space:nowrap}
+.tab small{display:block;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tab .meter{height:1px;background:var(--hair);margin-top:6px}
+.tab .meter i{display:block;height:1px;background:var(--green)}
+.bar{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end;justify-content:space-between;margin:30px 0 18px}
+.steps{display:flex;gap:28px}
+.steps button{font:inherit;font-size:17px;border:0;border-bottom:1px solid transparent;background:none;color:var(--mute);padding:4px 0;cursor:pointer;min-height:40px}
+.steps button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.stats{display:flex;gap:28px;align-items:baseline}
+.stat b{font-family:"Cormorant Garamond",serif;font-size:42px;font-weight:400;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{color:var(--mute);font-size:13px;margin-left:6px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.tools input,.tools select{font:inherit;font-size:16px;border:0;border-bottom:1px solid var(--hair2);background:transparent;color:var(--ink);padding:8px 2px;min-height:42px;border-radius:0}
+.tools input:focus,.tools select:focus{outline:none;border-bottom-color:var(--ink)}
+.tools input{flex:1 1 220px}
+.bulk{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.btn{font:inherit;font-size:14px;border:1px solid var(--hair2);background:var(--bg);color:var(--ink);border-radius:2px;padding:8px 14px;min-height:40px;cursor:pointer;letter-spacing:.03em}
+.btn:hover{border-color:var(--ink)}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.ghost{border-color:transparent;color:var(--mute)}
+.btn.ghost:hover{color:var(--ink);border-color:var(--hair2)}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 14px;min-height:1.7em}
+.hint.on{color:var(--ink)}
+.list{border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:40px minmax(0,2.2fr) minmax(0,1.2fr) 4.8em minmax(0,1fr);gap:2px 14px;align-items:center;padding:12px 6px;border-bottom:1px solid var(--hair);cursor:pointer;transition:background .15s}
+.row:hover{background:var(--soft)}
+.row.head{cursor:default;font-size:12px;color:var(--mute);letter-spacing:.1em;padding-block:10px}
+.row.head:hover{background:none}
+.mode-pick .row.on{background:var(--goldbg)}
+.mode-invite .row.inv{background:var(--greenbg)}
+.row.anchor{background:var(--range)!important;box-shadow:inset 0 0 0 1px var(--ink)}
+.nm{font-weight:600;font-size:16px;overflow-wrap:anywhere}
+.tag{font-weight:400;font-size:11px;color:var(--gold);border:1px solid currentColor;padding:0 5px;margin-left:8px;white-space:nowrap;vertical-align:2px}
+.tag.from{color:var(--ink)}
+.msg{grid-column:2/-1;font-size:13px;color:var(--mute);overflow-wrap:anywhere;line-height:1.6}
+.cell{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.box{width:18px;height:18px;border:1px solid var(--hair2);display:grid;place-items:center;justify-self:center;background:var(--bg)}
+.box svg{width:12px;height:12px;opacity:0}
+.box path{stroke:var(--bg)}
+.mode-pick .on .box{background:var(--gold);border-color:var(--gold)}
+.mode-invite .inv .box{background:var(--green);border-color:var(--green)}
+.mode-pick .on .box svg,.mode-invite .inv .box svg{opacity:1}
+.meta{display:none}
+.empty{padding:56px 8px;text-align:center;color:var(--mute)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;font-size:14px;display:flex;gap:14px;align-items:center;max-width:calc(100vw - 32px);z-index:9}
+.toast button{font:inherit;background:none;border:1px solid currentColor;color:inherit;padding:4px 10px;cursor:pointer}
+.login{max-width:420px;margin:12vh auto 0;padding:0 16px}
+.login h1{margin-bottom:6px}
+.login p{color:var(--mute);font-size:14px}
+.login form{display:flex;gap:10px;margin-top:28px}
+.login input{flex:1;font:inherit;font-size:16px;border:0;border-bottom:1px solid var(--ink);background:transparent;color:var(--ink);padding:8px 2px;border-radius:0}
+.login input:focus{outline:none}
+.login .err{color:#c0392b;font-size:13px;min-height:1.6em;margin-top:10px}
+:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
+@media(max-width:640px){
+  .band{padding-top:24px}
+  .row{grid-template-columns:34px minmax(0,1fr);gap:0 12px}
+  .row.head{display:none}
+  .row .cell{display:none}
+  .meta{display:block;grid-column:2;font-size:13px;color:var(--mute)}
+  .msg{grid-column:2}
+  .stat b{font-size:34px}
+}
+</style>
+</head>
+<body>
+
+<div id="loginView" class="login" hidden>
+  <div class="brand">Re:izm 2026</div>
+  <h1>メンバー管理</h1>
+  <p>運営用のページです。共有された合言葉を入力してください。</p>
+  <form id="loginForm">
+    <input id="pass" type="password" autocomplete="current-password" placeholder="合言葉" aria-label="合言葉" required>
+    <button class="btn" type="submit">開く</button>
+  </form>
+  <div class="err" id="loginErr"></div>
+</div>
+
+<div id="appView" class="band" hidden>
+  <header>
+    <div>
+      <div class="brand">Re:izm 2026</div>
+      <h1>メンバー管理</h1>
+    </div>
+    <div class="sync" id="sync"><i></i>読み込み中</div>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="ナンバー"></nav>
+
+  <div class="bar">
+    <div class="steps" role="group" aria-label="ステップ">
+      <button id="stepPick" aria-pressed="true">一　メンバー選択</button>
+      <button id="stepInvite" aria-pressed="false">二　LINE招待</button>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+
+  <div class="tools">
+    <input id="q" type="search" placeholder="名前・サークルで検索" aria-label="検索">
+    <select id="circle" aria-label="サークル"></select>
+    <select id="sort" aria-label="並び順">
+      <option value="ts">回答順</option>
+      <option value="circle">サークル順</option>
+      <option value="grade">学年順</option>
+    </select>
+  </div>
+
+  <div class="bulk">
+    <button class="btn" id="rangeBtn" aria-pressed="false">範囲を選ぶ</button>
+    <button class="btn" id="allOn">表示中をすべて選択</button>
+    <button class="btn ghost" id="allOff">表示中をすべて解除</button>
+    <button class="btn ghost" id="copy" hidden>未招待の名前をコピー</button>
+  </div>
+  <p class="hint" id="hint"></p>
+
+  <div class="list" id="list"></div>
+</div>
+
+<div class="toast" id="toast" hidden><span id="toastText"></span><button id="toastUndo" hidden>元に戻す</button></div>
+
+<script>
+{
+const CHECK='<svg viewBox="0 0 12 12"><path d="M2.2 6.3l2.4 2.3L9.8 3.4" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const genre=g=>{const s=(g||'').toLowerCase();
+  if(/break|brake|ブレイク|ぶれいく/.test(s))return'Break';
+  if(/hip|ヒップ|ひっぷ/.test(s))return'HIPHOP';
+  if(/lock|lovk|ロック/.test(s))return'Lock';
+  if(/pop|ポップ/.test(s))return'POP';
+  if(/waack/.test(s))return'Waack';
+  if(/house|はうす|ハウス/.test(s))return'House';
+  if(/krump|クランプ/.test(s))return'Krump';
+  if(/girls/.test(s))return'Girls';
+  return g||'—'};
+const gradeN=g=>{const m=/(\d)/.exec(g||'');return m?+m[1]:9};
+const shortName=n=>n.replace(/ Choreogragh| Number/,'');
+const $=id=>document.getElementById(id);
+const ls={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}},del:k=>{try{localStorage.removeItem(k)}catch{}}};
+
+let rows=[],numbers=[],picks={},cur=0,mode='pick',pass=ls.get('reizm-pass')||'';
+let rangeOn=false,anchor=null,lastClicked=null;
+const dirty={};let inflight=false,saveTimer=null,dupCount={};
+
+/* ---------- server ---------- */
+async function api(path,opts={}){
+  const r=await fetch(path,{...opts,headers:{'content-type':'application/json','x-pass':pass,...(opts.headers||{})}});
+  if(r.status===401){ls.del('reizm-pass');showLogin('合言葉が違います。');throw new Error('unauthorized')}
+  if(!r.ok)throw new Error('http '+r.status);
+  return r.json();
+}
+function setSync(t,err){const el=$('sync');el.classList.toggle('err',!!err);el.lastChild.textContent=t}
+function mergeServer(server){
+  const next={...server};
+  for(const k in dirty)next[k]=dirty[k];
+  picks=next;
+}
+async function load(first){
+  if(inflight||Object.keys(dirty).length)return;
+  try{
+    const d=await api('/api/state');
+    if(first){rows=d.members;numbers=[...new Set(rows.map(r=>r.n))];dupCount={};rows.forEach(r=>{const k=dupKey(r);dupCount[k]=(dupCount[k]||0)+1});showApp()}
+    mergeServer(d.picks||{});render();
+    setSync('保存済み・'+new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})+' 更新');
+  }catch(e){if(e.message!=='unauthorized'){if(first)showLogin('サーバーに接続できませんでした。');setSync('接続できません',true)}}
+}
+function queueSave(keys){
+  keys.forEach(k=>dirty[k]={sel:!!picks[k]?.sel,inv:!!picks[k]?.inv});
+  setSync('保存中…');
+  clearTimeout(saveTimer);saveTimer=setTimeout(flush,350);
+}
+async function flush(){
+  if(inflight){saveTimer=setTimeout(flush,300);return}
+  const updates={...dirty};if(!Object.keys(updates).length)return;
+  inflight=true;
+  try{
+    const d=await api('/api/picks',{method:'POST',body:JSON.stringify({updates})});
+    for(const k in updates)if(dirty[k]&&dirty[k].sel===updates[k].sel&&dirty[k].inv===updates[k].inv)delete dirty[k];
+    mergeServer(d.picks||{});render();
+    setSync(Object.keys(dirty).length?'保存中…':'保存済み');
+  }catch(e){if(e.message!=='unauthorized'){setSync('保存できませんでした。再試行します',true);saveTimer=setTimeout(flush,3000)}}
+  finally{inflight=false;if(Object.keys(dirty).length&&!saveTimer)saveTimer=setTimeout(flush,300)}
+}
+
+/* ---------- view ---------- */
+const field=()=>mode==='pick'?'sel':'inv';
+const dupKey=r=>r.n+'|'+r.name.replace(/[\s　]/g,'');
+function countFor(n){const rs=rows.filter(r=>r.n===n);const sel=rs.filter(r=>picks[r.k]?.sel);return{all:rs.length,sel:sel.length,inv:sel.filter(r=>picks[r.k]?.inv).length}}
+
+function visible(){
+  const n=numbers[cur],q=$('q').value.trim().toLowerCase(),ci=$('circle').value;
+  let rs=rows.filter(r=>r.n===n);
+  if(mode==='invite')rs=rs.filter(r=>picks[r.k]?.sel);
+  if(ci)rs=rs.filter(r=>r.circle===ci);
+  if(q)rs=rs.filter(r=>(r.name+' '+r.circle).toLowerCase().includes(q));
+  const s=$('sort').value;rs=[...rs];
+  if(s==='circle')rs.sort((a,b)=>a.circle.localeCompare(b.circle,'ja')||gradeN(b.grade)-gradeN(a.grade));
+  if(s==='grade')rs.sort((a,b)=>gradeN(b.grade)-gradeN(a.grade)||a.circle.localeCompare(b.circle,'ja'));
+  return rs;
+}
+
+function renderTabs(){
+  $('tabs').innerHTML=numbers.map((n,i)=>{const c=countFor(n),pg=c.sel?c.inv/c.sel*100:0;
+    return `<button class="tab" role="tab" aria-selected="${i===cur}" data-i="${i}"><b>${esc(shortName(n))}</b><small>応募 ${c.all}　正式 ${c.sel}　招待 ${c.inv}</small><div class="meter"><i style="width:${pg}%"></i></div></button>`}).join('');
+}
+
+function render(){
+  if(!numbers.length)return;
+  renderTabs();
+  const n=numbers[cur],c=countFor(n);
+  document.body.classList.toggle('mode-pick',mode==='pick');
+  document.body.classList.toggle('mode-invite',mode==='invite');
+  $('stepPick').setAttribute('aria-pressed',mode==='pick');
+  $('stepInvite').setAttribute('aria-pressed',mode==='invite');
+  $('copy').hidden=mode!=='invite';
+  $('allOn').textContent=mode==='pick'?'表示中をすべて選択':'表示中をすべて招待済みに';
+  $('rangeBtn').setAttribute('aria-pressed',rangeOn);
+  $('rangeBtn').textContent=rangeOn?'範囲選択をやめる':'範囲を選ぶ';
+  $('stats').innerHTML=mode==='pick'
+    ?`<div class="stat"><b>${c.sel}</b><span>/ ${c.all} 名を選択</span></div>`
+    :`<div class="stat"><b style="color:var(--green)">${c.inv}</b><span>/ ${c.sel} 名 招待済み</span></div><div class="stat"><b>${c.sel-c.inv}</b><span>未招待</span></div>`;
+  const hint=$('hint');
+  hint.classList.toggle('on',rangeOn);
+  hint.textContent=rangeOn
+    ?(anchor?'終わりの行をタップしてください。その間の全員にチェックが入ります。':'始まりの行をタップしてください。')
+    :(mode==='pick'?'行をタップで正式メンバーに選択／解除。パソコンでは Shift を押しながらクリックで範囲選択できます。':'正式メンバーのみ表示。LINEグループに招待したら行をタップしてチェック。');
+
+  const rs=visible();
+  const head=`<div class="row head"><span>${mode==='pick'?'選択':'招待'}</span><span>名前</span><span>サークル</span><span>学年</span><span>ジャンル</span></div>`;
+  if(!rs.length){$('list').innerHTML=head+`<div class="empty">${mode==='invite'&&!c.sel?'まだ正式メンバーが選ばれていません。「一　メンバー選択」から選んでください。':'該当する人がいません。'}</div>`;return}
+  $('list').innerHTML=head+rs.map(r=>{const st=picks[r.k]||{};
+    const cls=(st.sel?' on':'')+(st.sel&&st.inv?' inv':'')+(anchor===r.k?' anchor':'');
+    const dup=dupCount[dupKey(r)]>1?'<span class="tag">重複回答</span>':'';
+    const from=anchor===r.k?'<span class="tag from">ここから</span>':'';
+    return `<div class="row${cls}" tabindex="0" role="checkbox" aria-checked="${!!st[field()]}" data-k="${esc(r.k)}">
+      <span class="box">${CHECK}</span>
+      <span class="nm">${esc(r.name)}${dup}${from}</span>
+      <span class="cell">${esc(r.circle)}</span><span class="cell">${esc(r.grade)}</span><span class="cell">${esc(genre(r.genre))}</span>
+      <span class="meta">${esc(r.circle)}　${esc(r.grade)}　${esc(genre(r.genre))}</span>
+      ${mode==='pick'&&r.msg?`<span class="msg">${esc(r.msg)}</span>`:''}
+    </div>`}).join('');
+}
+
+/* ---------- actions ---------- */
+let undoState=null;
+function toast(t,undo){
+  $('toastText').textContent=t;$('toastUndo').hidden=!undo;$('toast').hidden=false;undoState=undo||null;
+  clearTimeout(toast.t);toast.t=setTimeout(()=>{$('toast').hidden=true;undoState=null},undo?6000:2200);
+}
+function setMany(keys,val,label){
+  const f=field(),before={};
+  const changed=keys.filter(k=>!!picks[k]?.[f]!==val);
+  if(!changed.length){toast('変更はありませんでした');return}
+  changed.forEach(k=>{before[k]={...(picks[k]||{})};picks[k]={...(picks[k]||{}),[f]:val}});
+  render();queueSave(changed);
+  toast(`${changed.length}名を${label}`,()=>{for(const k in before)picks[k]=before[k];render();queueSave(Object.keys(before))});
+}
+function toggle(k){
+  const f=field();picks[k]={...(picks[k]||{}),[f]:!picks[k]?.[f]};
+  render();queueSave([k]);
+}
+function rangeKeys(a,b){
+  const ks=visible().map(r=>r.k);let i=ks.indexOf(a),j=ks.indexOf(b);
+  if(i<0||j<0)return[b];if(i>j)[i,j]=[j,i];return ks.slice(i,j+1);
+}
+const doneLabel=()=>mode==='pick'?'選択しました':'招待済みにしました';
+
+function onRow(k,shift){
+  if(rangeOn){
+    if(!anchor){anchor=k;render();return}
+    const ks=rangeKeys(anchor,k);anchor=null;rangeOn=false;
+    setMany(ks,true,doneLabel());lastClicked=k;return;
+  }
+  if(shift&&lastClicked&&lastClicked!==k){
+    const val=!!picks[lastClicked]?.[field()];
+    setMany(rangeKeys(lastClicked,k),val,val?doneLabel():'解除しました');lastClicked=k;return;
+  }
+  toggle(k);lastClicked=k;
+}
+
+$('list').addEventListener('click',e=>{const r=e.target.closest('.row[data-k]');if(r){if(e.shiftKey)e.preventDefault();onRow(r.dataset.k,e.shiftKey)}});
+$('list').addEventListener('mousedown',e=>{if(e.shiftKey)e.preventDefault()});
+$('list').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){const r=e.target.closest('.row[data-k]');if(r){e.preventDefault();const k=r.dataset.k;onRow(k,e.shiftKey);document.querySelector(`.row[data-k="${k}"]`)?.focus()}}});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){cur=+b.dataset.i;anchor=null;lastClicked=null;fillCircles();render()}});
+$('stepPick').onclick=()=>{mode='pick';anchor=null;lastClicked=null;render()};
+$('stepInvite').onclick=()=>{mode='invite';anchor=null;lastClicked=null;render()};
+$('rangeBtn').onclick=()=>{rangeOn=!rangeOn;anchor=null;render()};
+$('allOn').onclick=()=>setMany(visible().map(r=>r.k),true,doneLabel());
+$('allOff').onclick=()=>setMany(visible().map(r=>r.k),false,'解除しました');
+['q','circle','sort'].forEach(id=>$(id).addEventListener('input',()=>{anchor=null;render()}));
+$('toastUndo').onclick=()=>{const u=undoState;$('toast').hidden=true;undoState=null;u&&u()};
+$('copy').onclick=async()=>{
+  const names=rows.filter(r=>r.n===numbers[cur]&&picks[r.k]?.sel&&!picks[r.k]?.inv).map(r=>r.name);
+  if(!names.length){toast('未招待の人はいません');return}
+  try{await navigator.clipboard.writeText(names.join('\n'));toast(names.length+'名の名前をコピーしました')}catch{toast('コピーできませんでした')}
+};
+function fillCircles(){
+  const cs=[...new Set(rows.filter(r=>r.n===numbers[cur]).map(r=>r.circle))].sort((a,b)=>a.localeCompare(b,'ja'));
+  const v=$('circle').value;
+  $('circle').innerHTML='<option value="">すべてのサークル</option>'+cs.map(c=>`<option${c===v?' selected':''}>${esc(c)}</option>`).join('');
+}
+
+/* ---------- login / boot ---------- */
+function showLogin(err){$('appView').hidden=true;$('loginView').hidden=false;$('loginErr').textContent=err||'';$('pass').focus()}
+function showApp(){$('loginView').hidden=true;$('appView').hidden=false;fillCircles()}
+$('loginForm').addEventListener('submit',e=>{e.preventDefault();pass=$('pass').value.trim();ls.set('reizm-pass',pass);$('loginErr').textContent='確認中…';load(true)});
+addEventListener('beforeunload',e=>{if(Object.keys(dirty).length){e.preventDefault();e.returnValue=''}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&rows.length)load(false)});
+setInterval(()=>{if(rows.length&&!document.hidden)load(false)},10000);
+if(pass)load(true);else showLogin();
+}
+</script>
+</body>
+</html>
