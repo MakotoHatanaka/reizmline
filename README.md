@@ -7,7 +7,8 @@
 
 - `public/index.html` … 画面
 - `netlify/functions/api.mjs` … 保存用API（合言葉チェック＋Netlify Blobsへの読み書き）
-- `netlify/functions/members.mjs` … スプレッドシートの回答データ（274件、2026/11/30時点）
+- `netlify/functions/sheet.mjs` … スプレッドシートを読み込んで一覧に変換
+- `netlify/functions/members.mjs` … スプレッドシートに接続できなかったとき用の予備データ
 - `netlify.toml` / `package.json` … Netlifyの設定
 
 ## デプロイ手順
@@ -33,6 +34,7 @@ Netlify → Project configuration → Environment variables → Add a variable
 
 設定しなければ誰でも開ける。設定後に **再デプロイ**（Deploys → Trigger deploy）すると有効になる。
 
-## 回答データを最新にしたいとき
-`netlify/functions/members.mjs` を作り直して再デプロイする（Claudeに頼めばOK）。
-選択・招待のチェックは各回答に固定のIDで紐づいているので、回答が増えても既存のチェックは消えない。
+## 回答データについて
+スプレッドシート（リンクを知っている全員が閲覧可）を直接読み込むので、回答の追加・削除は自動で反映される（約30秒〜1分）。
+スプレッドシートの共有を「制限付き」に変えると読めなくなり、最後に読めたデータが表示される。
+選択・招待のチェックは各回答に固定のIDで紐づいているので、回答が増減しても既存のチェックはずれない。

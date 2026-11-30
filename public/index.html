@@ -188,13 +188,29 @@ function mergeServer(server){
   for(const k in dirty)next[k]=dirty[k];
   picks=next;
 }
+// スプシの最新の回答一覧に入れ替える（変化がなければ何もしない）
+let membersSig='';
+function applyMembers(ms){
+  const sig=ms.map(r=>r.k).join(',')+'|'+ms.map(r=>r.name+r.circle+r.grade+r.genre).join('');
+  if(sig===membersSig)return;
+  membersSig=sig;
+  const curName=numbers[cur];
+  rows=ms;numbers=[...new Set(rows.map(r=>r.n))];
+  cur=Math.max(0,numbers.indexOf(curName));
+  dupCount={};rows.forEach(r=>{const k=dupKey(r);dupCount[k]=(dupCount[k]||0)+1});
+  if(anchor&&!rows.some(r=>r.k===anchor))anchor=null;
+  if(!$('appView').hidden)fillCircles();
+}
 async function load(first){
   if(inflight||Object.keys(dirty).length)return;
   try{
     const d=await api('/api/state');
-    if(first){rows=d.members;numbers=[...new Set(rows.map(r=>r.n))];dupCount={};rows.forEach(r=>{const k=dupKey(r);dupCount[k]=(dupCount[k]||0)+1});showApp()}
+    applyMembers(d.members||[]);
+    if(first)showApp();
     mergeServer(d.picks||{});render();
-    setSync('保存済み・'+new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})+' 更新');
+    const t=new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'});
+    if(d.source==='sheet')setSync('保存済み・スプシ '+t+' 取得');
+    else setSync('スプシに接続できず、前回のデータを表示中',true);
   }catch(e){if(e.message!=='unauthorized'){if(first){$('loginView').hidden=true;$('appView').hidden=false;$('list').innerHTML='<div class="empty">サーバーに接続できませんでした。少し待ってから再読み込みしてください。</div>'}setSync('接続できません',true)}}
 }
 function queueSave(keys){

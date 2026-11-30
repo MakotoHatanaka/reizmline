@@ -39,7 +39,6 @@ export default [
 {"k": "8f1e7fb72a16", "n": "みそら Choreogragh", "ts": "2026/11/23 00:57:46", "name": "はにゅうひかる", "circle": "踊り屋さん", "grade": "4年", "genre": "Break", "msg": "がんばります"},
 {"k": "589e8b592237", "n": "みそら Choreogragh", "ts": "2026/11/23 02:36:38", "name": "はまこうしろう", "circle": "Realjam", "grade": "4年", "genre": "ブレイク", "msg": ""},
 {"k": "6a1eac3db9f6", "n": "みそら Choreogragh", "ts": "2026/11/23 08:55:43", "name": "綿引 玲碧(わたひき れおん)", "circle": "EXA", "grade": "3年", "genre": "Break", "msg": "バチバチ！"},
-{"k": "c772b2d99c2d", "n": "みそら Choreogragh", "ts": "2026/11/23 08:55:49", "name": "綿引 玲碧(わたひき れおん)", "circle": "EXA", "grade": "3年", "genre": "Break", "msg": "バチバチ！"},
 {"k": "77bc398204ac", "n": "みそら Choreogragh", "ts": "2026/11/23 12:21:54", "name": "はぎわらようすけ", "circle": "Realjam", "grade": "3年", "genre": "Break", "msg": "みそらさんの命令なら何でもしますよ"},
 {"k": "30a1f29f1772", "n": "みそら Choreogragh", "ts": "2026/11/23 12:24:45", "name": "おおはしひろき", "circle": "Realjam", "grade": "1年", "genre": "ぶれいく", "msg": "やれます"},
 {"k": "c66fba9cb1ba", "n": "みそら Choreogragh", "ts": "2026/11/23 19:13:49", "name": "はしもと　まなみ", "circle": "Realjam", "grade": "1年", "genre": "break", "msg": "がんばります！"},
