@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:#ffffff;--ink:#141414;--mute:#7a7a7a;--hair:#e2e2e2;--hair2:#c9c9c9;--soft:#f6f6f4;--green:#0a8f45;--greenbg:#eef8f2;--gold:#9a7b2f;--goldbg:#faf6ec;--range:#e9eefc}
-@media (prefers-color-scheme:dark){:root{--bg:#101010;--ink:#ecebe7;--mute:#8f8f8a;--hair:#2a2a2a;--hair2:#3c3c3c;--soft:#181818;--green:#3fcf80;--greenbg:#11241a;--gold:#d2b467;--goldbg:#221d10;--range:#1a2238}}
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#141414;--mute:#7a7a7a;--hair:#e2e2e2;--hair2:#c9c9c9;--soft:#f6f6f4;--green:#0a8f45;--greenbg:#eef8f2;--gold:#9a7b2f;--goldbg:#faf6ec;--range:#e9eefc;--navy:#1f2e4d;--navybg:#eef1f7;--onnavy:#ffffff}
+@media (prefers-color-scheme:dark){:root{--bg:#101010;--ink:#ecebe7;--mute:#8f8f8a;--hair:#2a2a2a;--hair2:#3c3c3c;--soft:#181818;--green:#3fcf80;--greenbg:#11241a;--gold:#d2b467;--goldbg:#221d10;--range:#1a2238;--navy:#c9d5f0;--navybg:#161b26;--onnavy:#101010}}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0}
@@ -22,47 +22,50 @@ h1{font-size:clamp(28px,4.4vw,40px);line-height:1.15;font-weight:500;letter-spac
 .sync{font-size:13px;color:var(--mute);white-space:nowrap}
 .sync i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:6px;vertical-align:middle}
 .sync.err i{background:#c0392b}
-.tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--hair);scrollbar-width:thin;margin-top:8px}
-.tab{flex:0 0 auto;border:0;background:none;color:var(--mute);font:inherit;cursor:pointer;text-align:left;padding:14px 22px 12px 0;margin-right:6px;border-bottom:1px solid transparent;margin-bottom:-1px}
-.tab:hover{color:var(--ink)}
-.tab[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
-.tab b{display:block;font-weight:600;font-size:16px;white-space:nowrap}
-.tab small{display:block;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.tab .meter{height:1px;background:var(--hair);margin-top:6px}
-.tab .meter i{display:block;height:1px;background:var(--green)}
-.bar{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end;justify-content:space-between;margin:30px 0 18px}
-.steps{display:flex;gap:28px}
-.steps button{font:inherit;font-size:17px;border:0;border-bottom:1px solid transparent;background:none;color:var(--mute);padding:4px 0;cursor:pointer;min-height:40px}
-.steps button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;margin-top:16px;padding:6px;background:var(--navybg)}
+.tab{flex:0 0 auto;border:0;background:transparent;color:var(--navy);font:inherit;cursor:pointer;text-align:left;padding:8px 14px 7px;border-radius:2px}
+.tab:hover{background:color-mix(in srgb,var(--navy) 10%,transparent)}
+.tab[aria-selected=true]{background:var(--navy);color:var(--onnavy)}
+.tab b{display:block;font-weight:600;font-size:15px;white-space:nowrap}
+.tab small{display:block;font-size:11px;white-space:nowrap;font-variant-numeric:tabular-nums;opacity:.8}
+.tab .meter{height:2px;background:color-mix(in srgb,currentColor 20%,transparent);margin-top:5px}
+.tab .meter i{display:block;height:2px;background:var(--green)}
+.tab[aria-selected=true] .meter i{background:#7ee2a8}
+.bar{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;margin:18px 0 12px}
+.steps{display:flex;border:1px solid var(--hair2);border-radius:2px;overflow:hidden}
+.steps button{font:inherit;font-size:15px;border:0;background:var(--bg);color:var(--mute);padding:7px 16px;cursor:pointer;min-height:38px;white-space:nowrap}
+.steps button+button{border-left:1px solid var(--hair2)}
+#stepPick[aria-pressed=true]{background:var(--gold);color:#fff}
+#stepInvite[aria-pressed=true]{background:var(--green);color:#fff}
 .stats{display:flex;gap:28px;align-items:baseline}
-.stat b{font-family:"Cormorant Garamond",serif;font-size:42px;font-weight:400;line-height:1;font-variant-numeric:tabular-nums}
+.stat b{font-family:"Cormorant Garamond",serif;font-size:36px;font-weight:400;line-height:1;font-variant-numeric:tabular-nums}
 .stat span{color:var(--mute);font-size:13px;margin-left:6px}
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
-.tools input,.tools select{font:inherit;font-size:16px;border:0;border-bottom:1px solid var(--hair2);background:transparent;color:var(--ink);padding:8px 2px;min-height:42px;border-radius:0}
+.tools{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-bottom:4px}
+.tools input,.tools select{font:inherit;font-size:16px;border:0;border-bottom:1px solid var(--hair2);background:transparent;color:var(--ink);padding:6px 2px;min-height:38px;border-radius:0}
 .tools input:focus,.tools select:focus{outline:none;border-bottom-color:var(--ink)}
 .tools input{flex:1 1 220px}
-.bulk{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.bulk{display:flex;flex-wrap:nowrap;gap:5px;margin:10px 0 4px;overflow-x:auto}
+.bulk .btn{font-size:12px;padding:3px 8px;min-height:28px;white-space:nowrap;flex:0 0 auto}
 .btn{font:inherit;font-size:14px;border:1px solid var(--hair2);background:var(--bg);color:var(--ink);border-radius:2px;padding:8px 14px;min-height:40px;cursor:pointer;letter-spacing:.03em}
 .btn:hover{border-color:var(--ink)}
 .btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .btn.ghost{border-color:transparent;color:var(--mute)}
 .btn.ghost:hover{color:var(--ink);border-color:var(--hair2)}
-.hint{font-size:13px;color:var(--mute);margin:6px 0 14px;min-height:1.7em}
+.hint{font-size:12px;color:var(--mute);margin:4px 0 8px;min-height:1.6em;line-height:1.6}
 .hint.on{color:var(--ink)}
 .list{border-top:1px solid var(--ink)}
-.row{display:grid;grid-template-columns:40px minmax(0,2.2fr) minmax(0,1.2fr) 4.8em minmax(0,1fr);gap:2px 14px;align-items:center;padding:12px 6px;border-bottom:1px solid var(--hair);cursor:pointer;transition:background .15s}
+.row{display:grid;grid-template-columns:40px minmax(0,2.2fr) minmax(0,1.2fr) 4.8em minmax(0,1fr);gap:0 14px;align-items:center;padding:6px 6px;border-bottom:1px solid var(--hair);line-height:1.5;cursor:pointer;transition:background .15s}
 .row:hover{background:var(--soft)}
-.row.head{cursor:default;font-size:12px;color:var(--mute);letter-spacing:.1em;padding-block:10px}
+.row.head{cursor:default;font-size:12px;color:var(--mute);letter-spacing:.1em;padding-block:6px}
 .row.head:hover{background:none}
 .mode-pick .row.on{background:var(--goldbg)}
 .mode-invite .row.inv{background:var(--greenbg)}
 .row.anchor{background:var(--range)!important;box-shadow:inset 0 0 0 1px var(--ink)}
-.nm{font-weight:600;font-size:16px;overflow-wrap:anywhere}
+.nm{font-weight:600;font-size:15px;overflow-wrap:anywhere}
 .tag{font-weight:400;font-size:11px;color:var(--gold);border:1px solid currentColor;padding:0 5px;margin-left:8px;white-space:nowrap;vertical-align:2px}
 .tag.from{color:var(--ink)}
-.msg{grid-column:2/-1;font-size:13px;color:var(--mute);overflow-wrap:anywhere;line-height:1.6}
 .cell{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.box{width:18px;height:18px;border:1px solid var(--hair2);display:grid;place-items:center;justify-self:center;background:var(--bg)}
+.box{width:16px;height:16px;border:1px solid var(--hair2);display:grid;place-items:center;justify-self:center;background:var(--bg)}
 .box svg{width:12px;height:12px;opacity:0}
 .box path{stroke:var(--bg)}
 .mode-pick .on .box{background:var(--gold);border-color:var(--gold)}
@@ -82,12 +85,15 @@ h1{font-size:clamp(28px,4.4vw,40px);line-height:1.15;font-weight:500;letter-spac
 :focus-visible{outline:1px solid var(--ink);outline-offset:2px}
 @media(max-width:640px){
   .band{padding-top:24px}
-  .row{grid-template-columns:34px minmax(0,1fr);gap:0 12px}
+  .row{grid-template-columns:24px minmax(0,1fr) auto;gap:0 10px;padding:5px 2px}
   .row.head{display:none}
   .row .cell{display:none}
-  .meta{display:block;grid-column:2;font-size:13px;color:var(--mute)}
-  .msg{grid-column:2}
-  .stat b{font-size:34px}
+  .nm{font-size:14px}
+  .meta{display:block;font-size:11px;color:var(--mute);white-space:nowrap;text-align:right}
+  .stat b{font-size:28px}
+  .stats{gap:16px}
+  .steps button{font-size:14px;padding:6px 12px}
+  .tag{font-size:10px;margin-left:5px}
 }
 </style>
 </head>
@@ -117,8 +123,8 @@ h1{font-size:clamp(28px,4.4vw,40px);line-height:1.15;font-weight:500;letter-spac
 
   <div class="bar">
     <div class="steps" role="group" aria-label="ステップ">
-      <button id="stepPick" aria-pressed="true">一　メンバー選択</button>
-      <button id="stepInvite" aria-pressed="false">二　LINE招待</button>
+      <button id="stepPick" aria-pressed="true">メンバー選択</button>
+      <button id="stepInvite" aria-pressed="false">LINE招待</button>
     </div>
     <div class="stats" id="stats"></div>
   </div>
@@ -134,10 +140,10 @@ h1{font-size:clamp(28px,4.4vw,40px);line-height:1.15;font-weight:500;letter-spac
   </div>
 
   <div class="bulk">
-    <button class="btn" id="rangeBtn" aria-pressed="false">範囲を選ぶ</button>
-    <button class="btn" id="allOn">表示中をすべて選択</button>
-    <button class="btn ghost" id="allOff">表示中をすべて解除</button>
-    <button class="btn ghost" id="copy" hidden>未招待の名前をコピー</button>
+    <button class="btn" id="rangeBtn" aria-pressed="false">範囲選択</button>
+    <button class="btn" id="allOn">全て選択</button>
+    <button class="btn" id="allOff">全て解除</button>
+    <button class="btn" id="copy" hidden>未招待をコピー</button>
   </div>
   <p class="hint" id="hint"></p>
 
@@ -240,9 +246,9 @@ function render(){
   $('stepPick').setAttribute('aria-pressed',mode==='pick');
   $('stepInvite').setAttribute('aria-pressed',mode==='invite');
   $('copy').hidden=mode!=='invite';
-  $('allOn').textContent=mode==='pick'?'表示中をすべて選択':'表示中をすべて招待済みに';
+  $('allOn').textContent=mode==='pick'?'全て選択':'全て招待済み';
   $('rangeBtn').setAttribute('aria-pressed',rangeOn);
-  $('rangeBtn').textContent=rangeOn?'範囲選択をやめる':'範囲を選ぶ';
+  $('rangeBtn').textContent=rangeOn?'範囲選択をやめる':'範囲選択';
   $('stats').innerHTML=mode==='pick'
     ?`<div class="stat"><b>${c.sel}</b><span>/ ${c.all} 名を選択</span></div>`
     :`<div class="stat"><b style="color:var(--green)">${c.inv}</b><span>/ ${c.sel} 名 招待済み</span></div><div class="stat"><b>${c.sel-c.inv}</b><span>未招待</span></div>`;
@@ -250,11 +256,11 @@ function render(){
   hint.classList.toggle('on',rangeOn);
   hint.textContent=rangeOn
     ?(anchor?'終わりの行をタップしてください。その間の全員にチェックが入ります。':'始まりの行をタップしてください。')
-    :(mode==='pick'?'行をタップで正式メンバーに選択／解除。パソコンでは Shift を押しながらクリックで範囲選択できます。':'正式メンバーのみ表示。LINEグループに招待したら行をタップしてチェック。');
+    :(mode==='pick'?'タップで選択／解除。全て選択・解除は表示中の人が対象。':'正式メンバーのみ表示。招待したらタップでチェック。');
 
   const rs=visible();
   const head=`<div class="row head"><span>${mode==='pick'?'選択':'招待'}</span><span>名前</span><span>サークル</span><span>学年</span><span>ジャンル</span></div>`;
-  if(!rs.length){$('list').innerHTML=head+`<div class="empty">${mode==='invite'&&!c.sel?'まだ正式メンバーが選ばれていません。「一　メンバー選択」から選んでください。':'該当する人がいません。'}</div>`;return}
+  if(!rs.length){$('list').innerHTML=head+`<div class="empty">${mode==='invite'&&!c.sel?'まだ正式メンバーが選ばれていません。「メンバー選択」から選んでください。':'該当する人がいません。'}</div>`;return}
   $('list').innerHTML=head+rs.map(r=>{const st=picks[r.k]||{};
     const cls=(st.sel?' on':'')+(st.sel&&st.inv?' inv':'')+(anchor===r.k?' anchor':'');
     const dup=dupCount[dupKey(r)]>1?'<span class="tag">重複回答</span>':'';
@@ -263,8 +269,7 @@ function render(){
       <span class="box">${CHECK}</span>
       <span class="nm">${esc(r.name)}${dup}${from}</span>
       <span class="cell">${esc(r.circle)}</span><span class="cell">${esc(r.grade)}</span><span class="cell">${esc(genre(r.genre))}</span>
-      <span class="meta">${esc(r.circle)}　${esc(r.grade)}　${esc(genre(r.genre))}</span>
-      ${mode==='pick'&&r.msg?`<span class="msg">${esc(r.msg)}</span>`:''}
+      <span class="meta">${esc(r.circle)}・${esc(r.grade)}・${esc(genre(r.genre))}</span>
     </div>`}).join('');
 }
 
