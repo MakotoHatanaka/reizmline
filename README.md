@@ -26,12 +26,12 @@ npx netlify-cli login
 npx netlify-cli deploy --prod
 ```
 
-### どちらの場合も必須：合言葉の設定
+### 合言葉をかけたいとき（任意）
 Netlify → Project configuration → Environment variables → Add a variable
 - Key: `PASSCODE`
 - Value: 運営で共有する合言葉（例：好きな文字列）
 
-設定後に **再デプロイ**（Deploys → Trigger deploy）すると有効になる。
+設定しなければ誰でも開ける。設定後に **再デプロイ**（Deploys → Trigger deploy）すると有効になる。
 
 ## 回答データを最新にしたいとき
 `netlify/functions/members.mjs` を作り直して再デプロイする（Claudeに頼めばOK）。

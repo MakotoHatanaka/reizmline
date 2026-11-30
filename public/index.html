@@ -172,7 +172,7 @@ const dirty={};let inflight=false,saveTimer=null,dupCount={};
 /* ---------- server ---------- */
 async function api(path,opts={}){
   const r=await fetch(path,{...opts,headers:{'content-type':'application/json','x-pass':pass,...(opts.headers||{})}});
-  if(r.status===401){ls.del('reizm-pass');showLogin('合言葉が違います。');throw new Error('unauthorized')}
+  if(r.status===401){ls.del('reizm-pass');showLogin(pass?'合言葉が違います。':'');throw new Error('unauthorized')}
   if(!r.ok)throw new Error('http '+r.status);
   return r.json();
 }
@@ -189,7 +189,7 @@ async function load(first){
     if(first){rows=d.members;numbers=[...new Set(rows.map(r=>r.n))];dupCount={};rows.forEach(r=>{const k=dupKey(r);dupCount[k]=(dupCount[k]||0)+1});showApp()}
     mergeServer(d.picks||{});render();
     setSync('保存済み・'+new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})+' 更新');
-  }catch(e){if(e.message!=='unauthorized'){if(first)showLogin('サーバーに接続できませんでした。');setSync('接続できません',true)}}
+  }catch(e){if(e.message!=='unauthorized'){if(first){$('loginView').hidden=true;$('appView').hidden=false;$('list').innerHTML='<div class="empty">サーバーに接続できませんでした。少し待ってから再読み込みしてください。</div>'}setSync('接続できません',true)}}
 }
 function queueSave(keys){
   keys.forEach(k=>dirty[k]={sel:!!picks[k]?.sel,inv:!!picks[k]?.inv});
@@ -334,7 +334,7 @@ $('loginForm').addEventListener('submit',e=>{e.preventDefault();pass=$('pass').v
 addEventListener('beforeunload',e=>{if(Object.keys(dirty).length){e.preventDefault();e.returnValue=''}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&rows.length)load(false)});
 setInterval(()=>{if(rows.length&&!document.hidden)load(false)},10000);
-if(pass)load(true);else showLogin();
+load(true);
 }
 </script>
 </body>

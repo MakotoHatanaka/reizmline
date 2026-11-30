@@ -1,8 +1,7 @@
 // 保存用API（Netlify Functions + Netlify Blobs）
 //   GET  /api/state        → { members, picks }
 //   POST /api/picks        ← { updates: { <key>: { sel, inv } } } → { picks }
-// すべてのリクエストに x-pass ヘッダー（合言葉）が必要。
-// 合言葉は Netlify の環境変数 PASSCODE に設定する。
+// Netlify の環境変数 PASSCODE を設定した場合のみ、x-pass ヘッダー（合言葉）が必要になる。
 import { getStore } from "@netlify/blobs";
 import members from "./members.mjs";
 
@@ -16,9 +15,9 @@ const json = (body, status = 200) =>
   });
 
 export default async (req) => {
+  // 環境変数 PASSCODE を設定したときだけ合言葉を求める（未設定なら誰でも開ける）
   const pass = Netlify.env.get("PASSCODE");
-  if (!pass) return json({ error: "no_passcode" }, 500);
-  if (req.headers.get("x-pass") !== pass) return json({ error: "unauthorized" }, 401);
+  if (pass && req.headers.get("x-pass") !== pass) return json({ error: "unauthorized" }, 401);
 
   const store = getStore({ name: "reizm", consistency: "strong" });
   const path = new URL(req.url).pathname;
